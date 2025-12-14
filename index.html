@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>島ダーツ</title>
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+  background:radial-gradient(circle at top,#1ecad3,#0b3c5d);
+  color:#fff;
+  text-align:center;
+}
+h1{margin-top:20px}
+#board{
+  width:280px;height:280px;
+  margin:30px auto;
+  border-radius:50%;
+  border:6px solid rgba(255,255,255,.6);
+  position:relative;
+  transition:transform 1s cubic-bezier(.17,.89,.32,1.49);
+  background:
+    radial-gradient(circle at center,rgba(255,255,255,.3) 0 20%,transparent 21%),
+    conic-gradient(#1abc9c,#3498db,#9b59b6,#f1c40f,#e67e22,#1abc9c);
+}
+#pin{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-100%);
+  font-size:30px;
+}
+button{
+  padding:14px 20px;
+  border:none;border-radius:12px;
+  font-size:16px;
+  background:#ffcf5c;
+}
+#result{margin-top:20px;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>🏝 島ダーツ</h1>
+<p>タップで旅先を決める</p>
+
+<div id="board">
+  <div id="pin">📍</div>
+</div>
+
+<button onclick="throwDart()">ダーツを投げる</button>
+<div id="result"></div>
+
+<script>
+const islands=[
+"与論島","沖永良部島","徳之島","奄美大島","加計呂麻島",
+"喜界島","久米島","粟国島","渡名喜島","伊平屋島",
+"伊是名島","南大東島","北大東島","西表島","竹富島",
+"小浜島","黒島","波照間島","請島","与路島"
+];
+
+let angle=0;
+function throwDart(){
+  const spin=720+Math.random()*720;
+  angle+=spin;
+  document.getElementById("board").style.transform=`rotate(${angle}deg)`;
+  setTimeout(()=>{
+    const hit=islands[Math.floor(Math.random()*islands.length)];
+    document.getElementById("result").innerText=`🎯 行き先：${hit}`;
+    navigator.vibrate?.(50);
+  },900);
+}
+</script>
+
+</body>
+</html>
